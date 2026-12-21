@@ -1,27 +1,27 @@
 pipeline {
     agent any
-
+    environment {
+        IMAGE_NAME = "shweta1305/devops-web-app"
+    }
     stages {
         stage('Checkout Code') {
             steps {
-                echo 'Successfully pulled code from GitHub!'
-                sh 'ls -la'
+                echo 'Code pulled from GitHub!'
             }
         }
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building the application...'
+                sh 'docker build -t $IMAGE_NAME:latest .'
             }
         }
-        stage('Test') {
+        stage('Push to Docker Hub') {
             steps {
-                echo 'Running automated tests...'
-            }
-        }
-        stage('Deploy') {
-            steps {
-                echo 'Deploying to Cloud Server!'
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+                    sh 'docker push $IMAGE_NAME:latest'
+                }
             }
         }
     }
 }
+
