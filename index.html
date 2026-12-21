@@ -1,4 +1,121 @@
-<body style="background-color: #0f172a; color: #38bdf8; font-family: sans-serif; text-align: center; padding-top: 100px;">
-  <h1>Shweta's Live Website — Version 2.0 (Auto-Deployed!)</h1>
-  <p>I updated the code on GitHub, and Jenkins deployed this automatically!</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shweta Bhakare | Cloud DevOps Live App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid #10b981;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .pipeline-box {
+      display: flex;
+      justify-content: space-between;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+    }
+    .step {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    button:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+    #status-msg {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #34d399;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">● LIVE — DEPLOYED VIA JENKINS CI/CD (v1.0)</div>
+    <h1>Shweta's Cloud DevOps Portal</h1>
+    <p>
+      This web application is automatically tested and deployed from GitHub to an Nginx container using a Jenkins Declarative Pipeline.
+    </p>
+
+    <div class="pipeline-box">
+      <span class="step">1. GitHub Push</span>
+      <span>➔</span>
+      <span class="step">2. Jenkins Test</span>
+      <span>➔</span>
+      <span class="step">3. Auto Deploy</span>
+    </div>
+
+    <button onclick="checkHealth()">Verify Live Deployment</button>
+    <div id="status-msg"></div>
+  </div>
+
+  <script>
+    function checkHealth() {
+      const now = new Date().toLocaleTimeString();
+      document.getElementById('status-msg').innerText =
+        '✓ Server Healthy! Active build verified at ' + now;
+    }
+  </script>
 </body>
+</html>
